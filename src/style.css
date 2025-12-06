@@ -1,0 +1,94 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+@font-face {
+  font-family: "volaroid";
+  src: url(./fonts/Volaroid\ Script.ttf);
+}
+@font-face {
+  font-family: "pw-curvy";
+  src: url(./fonts/PW\ Curvy\ regular\ script.ttf);
+}
+@font-face {
+  font-family: "diana";
+  src: url(./fonts/Diana_Script_demo.otf);
+}
+@font-face {
+  font-family: "lucy";
+  src: url(./fonts/LucyScript.otf);
+}
+@font-face {
+  font-family: "melay";
+  src: url(./fonts/MelayScript_PERSONAL_USE.ttf);
+}
+@font-face {
+  font-family: "tilda";
+  src: url(./fonts/Tilda\ Script\ S\ Non-connect\ Demo.otf);
+}
+
+@property --rotate {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes rotateBorder {
+  to {
+    --rotate: 360deg;
+  }
+}
+html,
+body {
+  background-color: black;
+  width: 100%;
+  height: 100svh;
+  color: hsl(0 0 90);
+  display: grid;
+  place-items: center;
+}
+#card {
+  width: 400px;
+  padding: 1rem;
+  user-select: none;
+  border-radius: 20px;
+  cursor: pointer;
+
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  font-family: "pw-curvy";
+  border: 3px solid rgba(145, 112, 112, 0);
+
+  transition: transform 0.1s linear;
+  animation: rotateBorder 4s linear infinite;
+  animation-play-state: paused;
+}
+
+#card:hover {
+  animation-play-state: running;
+  transform: scale(0.99);
+  background: linear-gradient(black) padding-box,
+    conic-gradient(from var(--rotate), black, rgb(133, 198, 221), black)
+      border-box;
+  box-shadow: 0 0 50px rgba(120, 220, 255, 0.35);
+}
+
+img {
+  width: 70%;
+  align-self: center;
+  object-fit: contain;
+  filter: drop-shadow(5px 5px 5px rgb(90, 122, 134));
+}
+h1 {
+  font-size: 2rem;
+}
+.title {
+  margin: 0.3rem 0 1.3rem;
+}
+.description {
+  line-height: 1.2;
+  font-size: 1rem;
+  font-family: cursive;
+  color: hsl(0 0 70);
+}
